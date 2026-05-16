@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout 
+  title="Quant" 
+  description="Quantitative finance, backtesting, and signal analysis by J.S Katana."
+>
+
+<style>
+  .quant { max-width: 800px; margin: 0 auto; padding: 2rem 0; }
+  .quant h1 { font-size: 2.5rem; margin-bottom: 0.75rem; font-weight: 800; letter-spacing: -0.02em; }
+  .quant .lead { color: var(--color-text-muted); font-size: 1.125rem; margin-bottom: 2.5rem; line-height: 1.7; }
+  .quant-list { display: flex; flex-direction: column; gap: 1.25rem; }
+  .quant-item {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    padding: 1.75rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .quant-item:hover { 
+    border-color: var(--color-primary); 
+    box-shadow: 0 4px 20px rgba(74, 222, 128, 0.1);
+  }
+  .quant-item h2 { font-size: 1.375rem; color: var(--color-primary); margin-bottom: 0.5rem; font-weight: 700; }
+  .quant-item p { color: var(--color-text-muted); font-size: 0.9375rem; line-height: 1.6; margin-bottom: 1rem; }
+  .quant-item .meta { 
+    display: flex; 
+    gap: 1rem; 
+    font-size: 0.75rem; 
+    color: var(--color-text-muted); 
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+  .status { 
+    display: inline-block; 
+    padding: 0.25rem 0.75rem; 
+    border-radius: 9999px; 
+    font-size: 0.75rem; 
+    font-weight: 600; 
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .status.published { background: rgba(74, 222, 128, 0.15); color: var(--color-primary); }
+  .status.planned { background: var(--color-bg); color: var(--color-text-muted); border: 1px solid var(--color-border); }
+</style>
+
+<div class="quant">
+  <h1>Quantitative Analysis</h1>
+  <p class="lead">
+    Systematic trading, statistical arbitrage, and walk-forward validation. Every strategy is backtested, every result is reported — including the losses.
+  </p>
+  
+  <div class="quant-list">
+    <a href="/quant/statistical-arbitrage" class="quant-item">
+      <h2>Statistical Arbitrage: FX Pair Trading</h2>
+      <p>Cointegration-based pair selection, OLS hedge ratios, Z-score mean reversion signals, and walk-forward out-of-sample validation on EUR/USD, JPY/USD, and AUD/CAD.</p>
+      <div class="meta">
+        <span class="status published">Published</span>
+        <span>Mean Reversion</span>
+        <span>Python / pandas</span>
+      </div>
+    </a>
+    
+    <div class="quant-item">
+      <h2>Golden & Death Cross Signals</h2>
+      <p>Trend-following strategy using 20/50-day SMA crossovers on EUR/USD. Signal generation, backtesting, and Sharpe ratio analysis.</p>
+      <div class="meta">
+        <span class="status planned">Planned</span>
+        <span>Trend Following</span>
+        <span>Technical Analysis</span>
+      </div>
+    </div>
+    
+    <div class="quant-item">
+      <h2>FX Correlation Regime Detection</h2>
+      <p>Dynamic correlation analysis across major currency pairs. Identifying regime shifts and constructing minimum-variance portfolios.</p>
+      <div class="meta">
+        <span class="status planned">Planned</span>
+        <span>Portfolio Theory</span>
+        <span>Risk Management</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</BaseLayout>
+

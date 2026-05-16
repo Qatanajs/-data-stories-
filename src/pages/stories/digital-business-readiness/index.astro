@@ -1,0 +1,341 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout 
+  title="Digital Business Readiness" 
+  description="Cross-country OLS regression on financial inclusion. What drives digital finance adoption — and why Kenya sits at the intersection of world-class mobile money and stalled internet infrastructure."
+>
+
+<style>
+  article { max-width: 780px; margin: 0 auto; padding: 1rem 0 3rem; }
+  article h1 { font-size: 2.25rem; font-weight: 800; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+  .meta-bar { 
+    display: flex; 
+    gap: 1rem; 
+    align-items: center; 
+    margin-bottom: 2rem; 
+    font-size: 0.875rem; 
+    color: var(--color-text-muted);
+  }
+  .meta-bar .tag { 
+    background: rgba(74, 222, 128, 0.12); 
+    color: var(--color-primary); 
+    padding: 0.25rem 0.75rem; 
+    border-radius: 9999px; 
+    font-weight: 600; 
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  article h2 { 
+    font-size: 1.5rem; 
+    font-weight: 700; 
+    margin: 2.5rem 0 1rem; 
+    color: var(--color-primary);
+    letter-spacing: -0.01em;
+  }
+  article h3 { 
+    font-size: 1.125rem; 
+    font-weight: 600; 
+    margin: 1.75rem 0 0.75rem; 
+    color: var(--color-text);
+  }
+  article p { 
+    margin-bottom: 1.25rem; 
+    line-height: 1.75; 
+    color: var(--color-text-muted);
+    font-size: 1rem;
+  }
+  article p strong { color: var(--color-text); font-weight: 600; }
+  
+  .lead { 
+    font-size: 1.125rem !important; 
+    color: var(--color-text) !important; 
+    border-left: 3px solid var(--color-primary);
+    padding-left: 1.25rem;
+    margin: 1.5rem 0 2rem;
+  }
+  
+  .chart { 
+    margin: 2rem 0; 
+    background: var(--color-bg-elevated);
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+  }
+  .chart img { 
+    width: 100%; 
+    height: auto; 
+    display: block;
+  }
+  .chart-caption {
+    padding: 1rem 1.25rem;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    border-top: 1px solid var(--color-border);
+  }
+  
+  .regression-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.875rem;
+    background: var(--color-bg-elevated);
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+  .regression-table th, .regression-table td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .regression-table th {
+    background: rgba(74, 222, 128, 0.08);
+    font-weight: 600;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+  .regression-table td { color: var(--color-text-muted); }
+  .regression-table td.coef { 
+    font-family: 'SF Mono', Monaco, monospace; 
+    font-weight: 600;
+    color: var(--color-text);
+  }
+  .sig { color: var(--color-primary); font-weight: 700; }
+  
+  .insight-box {
+    background: rgba(74, 222, 128, 0.06);
+    border: 1px solid rgba(74, 222, 128, 0.2);
+    border-radius: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .insight-box h4 {
+    color: var(--color-primary);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+  }
+  .insight-box p { margin: 0; color: var(--color-text); }
+  
+  .methodology {
+    background: var(--color-bg-elevated);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    border: 1px solid var(--color-border);
+  }
+  .methodology h4 {
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+    margin-bottom: 1rem;
+  }
+  .methodology ul {
+    list-style: none;
+    padding: 0;
+  }
+  .methodology li {
+    padding: 0.375rem 0;
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+  }
+  .methodology li::before {
+    content: "→";
+    color: var(--color-primary);
+    margin-right: 0.75rem;
+    font-weight: 700;
+  }
+</style>
+
+<article>
+  <h1>Digital Business Readiness</h1>
+  <div class="meta-bar">
+    <span class="tag">Published</span>
+    <span>May 2026</span>
+    <span>OLS Regression · n=308 · R²=0.748</span>
+  </div>
+  
+  <p class="lead">
+    <strong>Financial inclusion in Kenya is an outlier.</strong> At 68% account ownership, it sits alongside Brazil and South Africa — yet internet penetration languishes at 35%. This isn't a bug. It's the M-Pesa effect. But what happens when mobile money saturation meets a logistics infrastructure that hasn't kept pace?
+  </p>
+  
+  <h2>1. The Global Picture</h2>
+  <p>
+    I pulled World Bank WDI data for 22 countries from 2010–2023. The pattern is clear: developed economies cluster near 100% financial inclusion, while emerging markets show wide variance. But Kenya breaks the pattern — high financial inclusion, low internet usage, middling logistics performance.
+  </p>
+  
+  <div class="chart">
+    <img src="/images/stories/01_financial_inclusion_trends.png" alt="Financial Inclusion Trends by Country 2010-2023" />
+    <div class="chart-caption">Figure 1: Financial inclusion trajectories across 22 countries. Kenya's sharp rise post-2014 coincides with M-Pesa regulatory expansion.</div>
+  </div>
+  
+  <div class="chart">
+    <img src="/images/stories/04_avg_financial_inclusion_by_country.png" alt="Average Financial Inclusion by Country" />
+    <div class="chart-caption">Figure 2: Mean account ownership (2010–2023). Kenya at 68% — above the global median, below the developed-nation floor.</div>
+  </div>
+  
+  <h2>2. What Drives Financial Inclusion?</h2>
+  <p>
+    I ran an OLS regression with financial inclusion as the dependent variable. The results are unambiguous: <strong>logistics infrastructure and secure server density</strong> are the dominant predictors. Internet penetration? Statistically insignificant.
+  </p>
+  
+  <div class="chart">
+    <img src="/images/stories/02_correlation_heatmap.png" alt="Correlation Matrix of Digital Business Indicators" />
+    <div class="chart-caption">Figure 3: Correlation matrix. Note the 0.80 correlation between logistics_index and financial_inclusion_pct — the strongest pairwise relationship in the dataset.</div>
+  </div>
+  
+  <h3>Regression Results</h3>
+  <table class="regression-table">
+    <thead>
+      <tr>
+        <th>Variable</th>
+        <th>Coefficient</th>
+        <th>Std Error</th>
+        <th>t-stat</th>
+        <th>p-value</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>logistics_index</td>
+        <td class="coef sig">20.60</td>
+        <td>2.34</td>
+        <td class="sig">8.80</td>
+        <td class="sig">&lt;0.001 ***</td>
+      </tr>
+      <tr>
+        <td>log_secure_servers_pm</td>
+        <td class="coef sig">3.96</td>
+        <td>0.43</td>
+        <td class="sig">9.23</td>
+        <td class="sig">&lt;0.001 ***</td>
+      </tr>
+      <tr>
+        <td>gdp_per_capita_growth</td>
+        <td class="coef sig">0.56</td>
+        <td>0.19</td>
+        <td class="sig">2.90</td>
+        <td class="sig">0.004 **</td>
+      </tr>
+      <tr>
+        <td>mobile_per_100</td>
+        <td class="coef">−0.07</td>
+        <td>0.03</td>
+        <td>−2.55</td>
+        <td>0.011 *</td>
+      </tr>
+      <tr>
+        <td>internet_users_pct</td>
+        <td class="coef">−0.02</td>
+        <td>0.05</td>
+        <td>−0.30</td>
+        <td>0.767</td>
+      </tr>
+      <tr>
+        <td>broadband_subs</td>
+        <td class="coef">≈0.00</td>
+        <td>≈0.00</td>
+        <td>0.74</td>
+        <td>0.459</td>
+      </tr>
+      <tr>
+        <td>log_population</td>
+        <td class="coef">−1.13</td>
+        <td>0.90</td>
+        <td>−1.26</td>
+        <td>0.210</td>
+      </tr>
+      <tr>
+        <td>log_hightech_exports_usd</td>
+        <td class="coef">0.11</td>
+        <td>0.40</td>
+        <td>0.29</td>
+        <td>0.775</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size: 0.875rem; color: var(--color-text-muted); margin-top: -0.5rem;">
+    Model: R² = 0.748, Adjusted R² = 0.741, F = 110.93 (p &lt; 0.001), RMSE = 12.38. n = 308 country-year observations.
+  </p>
+  
+  <div class="insight-box">
+    <h4>Key Finding</h4>
+    <p><strong>Internet penetration has no significant effect on financial inclusion.</strong> This is the M-Pesa leapfrog in statistical form — Kenya built financial inclusion through mobile networks, not broadband. The negative coefficient on mobile_per_100 is counterintuitive but likely reflects saturation: once mobile penetration exceeds ~80%, marginal additions don't drive new account openings.</p>
+  </div>
+  
+  <div class="chart">
+    <img src="/images/stories/07_coefficient_plot.png" alt="OLS Regression Coefficients" />
+    <div class="chart-caption">Figure 4: Coefficient plot. Logistics index dominates. Internet users and broadband are statistically indistinguishable from zero.</div>
+  </div>
+  
+  <h2>3. Model Diagnostics</h2>
+  <p>
+    The model fits well (R² = 0.748) but residuals show heteroscedasticity at lower fitted values — typical when developed nations cluster near the ceiling. The actual vs. predicted plot confirms the model captures the mid-range well but struggles with outliers like Qatar (100% inclusion, ~70% internet).
+  </p>
+  
+  <div class="chart">
+    <img src="/images/stories/05_actual_vs_predicted.png" alt="Actual vs Predicted Financial Inclusion" />
+    <div class="chart-caption">Figure 5: Actual vs. predicted. Strong linearity in the 40–100% range. Outliers at the extremes suggest ceiling effects in developed economies.</div>
+  </div>
+  
+  <div class="chart">
+    <img src="/images/stories/06_residual_plot.png" alt="Residuals vs Fitted Values" />
+    <div class="chart-caption">Figure 6: Residuals vs. fitted. Fan-shaped spread at lower values indicates heteroscedasticity. A WLS or robust standard error approach would tighten inference.</div>
+  </div>
+  
+  <h2>4. The Kenya Context</h2>
+  <p>
+    Kenya's internet growth has been anemic — stuck at ~23% from 2019–2022 before jumping to 35% in 2023. Compare that to financial inclusion: 80% in 2021, holding steady. The divergence is stark.
+  </p>
+  
+  <div class="chart">
+    <img src="/images/stories/08_internet_growth_heatmap.png" alt="Internet Usage Heatmap by Country and Year" />
+    <div class="chart-caption">Figure 7: Internet penetration heatmap. Kenya's row is a pale yellow streak — consistent underperformance relative to financial inclusion peers.</div>
+  </div>
+  
+  <div class="chart">
+    <img src="/images/stories/03_internet_vs_financial_inclusion.png" alt="Internet Usage vs Financial Inclusion Scatter" />
+    <div class="chart-caption">Figure 8: Scatter plot with trend line. Kenya (purple) sits far above the regression line — high inclusion, low internet. The model underpredicts Kenya by design.</div>
+  </div>
+  
+  <h2>5. What This Means for QPS Flow</h2>
+  <p>
+    As the founder of <strong>Qatana Pulse Systems</strong>, building <strong>QPS Flow</strong> for Kenyan SMEs, this data has direct implications:
+  </p>
+  <p>
+    <strong>1. Mobile-first is non-negotiable.</strong> If 65% of your customers don't have reliable internet, your commerce engine must work on 2G. USSD fallback, SMS receipts, and offline-capable PWA architecture aren't luxuries — they're survival.
+  </p>
+  <p>
+    <strong>2. Logistics is the real bottleneck.</strong> The regression shows logistics_index has a coefficient of 20.6 — the largest effect size by an order of magnitude. For QPS Flow, this means integrating with local delivery networks, not just payment gateways. A customer can pay via M-Pesa in seconds; getting the product to them is where the friction lives.
+  </p>
+  <p>
+    <strong>3. The 35% internet figure is a ceiling, not a floor.</strong> Kenya's internet growth is accelerating (35% in 2023, up from 23%), but the base is low. Any digital product targeting the mass market must assume intermittent connectivity for the next 5+ years.
+  </p>
+  
+  <div class="insight-box">
+    <h4>The Bottom Line</h4>
+    <p>Kenya didn't digitize through internet access. It digitized through mobile money, agent networks, and regulatory innovation. The next wave — e-commerce, SaaS, digital services — requires fixing the logistics layer and expanding internet infrastructure. QPS Flow sits at that intersection: payments (solved), logistics (the bottleneck), and offline resilience (the edge).</p>
+  </div>
+  
+  <div class="methodology">
+    <h4>Methodology</h4>
+    <ul>
+      <li>Data: World Bank WDI, 22 countries, 2010–2023, 308 observations</li>
+      <li>Model: OLS with log-transformed skewed predictors</li>
+      <li>Software: Python, pandas, statsmodels, matplotlib, seaborn</li>
+      <li>Limitations: Cross-sectional heteroscedasticity, potential omitted variable bias (regulatory quality)</li>
+      <li>Next steps: Fixed effects panel model, instrumental variables for endogeneity</li>
+    </ul>
+  </div>
+</article>
+
+</BaseLayout>
+

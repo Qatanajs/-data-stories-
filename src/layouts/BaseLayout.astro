@@ -1,0 +1,84 @@
+---
+const { title, description } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title ? `${title} | Data Stories` : 'Data Stories'}</title>
+  <meta name="description" content={description || "Mathematical rigor applied to Kenya's digital economy and global markets"}>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #4ade80;
+      --color-primary-dark: #22c55e;
+      --color-accent: #f87171;
+      --color-text: #e2e8f0;
+      --color-text-muted: #94a3b8;
+      --color-bg: #0f172a;
+      --color-bg-elevated: #1e293b;
+      --color-border: #334155;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--color-text);
+      background: var(--color-bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    nav {
+      border-bottom: 1px solid var(--color-border);
+      padding: 1rem 0;
+      background: var(--color-bg-elevated);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav .container { display: flex; justify-content: space-between; align-items: center; }
+    nav a { text-decoration: none; color: var(--color-text); font-weight: 500; margin-left: 2rem; font-size: 0.9375rem; }
+    nav a:hover { color: var(--color-primary); }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--color-primary); letter-spacing: -0.02em; }
+    main { min-height: calc(100vh - 200px); padding: 2rem 0; }
+    footer {
+      border-top: 1px solid var(--color-border);
+      padding: 2.5rem 0;
+      text-align: center;
+      color: var(--color-text-muted);
+      font-size: 0.875rem;
+      background: var(--color-bg-elevated);
+    }
+    footer p { margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="/" class="logo">Data Stories</a>
+      <div>
+        <a href="/stories">Stories</a>
+        <a href="/quant">Quant</a>
+        <a href="/about">About</a>
+      </div>
+    </div>
+  </nav>
+  
+  <main>
+    <div class="container">
+      <slot />
+    </div>
+  </main>
+  
+  <footer>
+    <div class="container">
+      <p>Built by <strong>J.S Katana</strong>, Founder & Lead Engineer at Qatana Pulse Systems</p>
+      <p>BSc Mathematics and Computer Science</p>
+    </div>
+  </footer>
+</body>
+</html>
+

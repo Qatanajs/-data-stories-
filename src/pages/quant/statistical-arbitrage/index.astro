@@ -1,0 +1,318 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout 
+  title="Statistical Arbitrage: FX Pair Trading" 
+  description="Cointegration-based pair trading on EUR/USD, JPY/USD, and AUD/CAD. Z-score mean reversion, OLS hedge ratios, and walk-forward out-of-sample validation."
+>
+
+<style>
+  article { max-width: 780px; margin: 0 auto; padding: 1rem 0 3rem; }
+  article h1 { font-size: 2.25rem; font-weight: 800; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+  .meta-bar { 
+    display: flex; 
+    gap: 1rem; 
+    align-items: center; 
+    margin-bottom: 2rem; 
+    font-size: 0.875rem; 
+    color: var(--color-text-muted);
+  }
+  .meta-bar .tag { 
+    background: rgba(74, 222, 128, 0.12); 
+    color: var(--color-primary); 
+    padding: 0.25rem 0.75rem; 
+    border-radius: 9999px; 
+    font-weight: 600; 
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  article h2 { 
+    font-size: 1.5rem; 
+    font-weight: 700; 
+    margin: 2.5rem 0 1rem; 
+    color: var(--color-primary);
+    letter-spacing: -0.01em;
+  }
+  article h3 { 
+    font-size: 1.125rem; 
+    font-weight: 600; 
+    margin: 1.75rem 0 0.75rem; 
+    color: var(--color-text);
+  }
+  article p { 
+    margin-bottom: 1.25rem; 
+    line-height: 1.75; 
+    color: var(--color-text-muted);
+    font-size: 1rem;
+  }
+  article p strong { color: var(--color-text); font-weight: 600; }
+  
+  .lead { 
+    font-size: 1.125rem !important; 
+    color: var(--color-text) !important; 
+    border-left: 3px solid var(--color-primary);
+    padding-left: 1.25rem;
+    margin: 1.5rem 0 2rem;
+  }
+  
+  .chart { 
+    margin: 2rem 0; 
+    background: var(--color-bg-elevated);
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+  }
+  .chart img { 
+    width: 100%; 
+    height: auto; 
+    display: block;
+  }
+  .chart-caption {
+    padding: 1rem 1.25rem;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    border-top: 1px solid var(--color-border);
+  }
+  
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .stat-box {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    text-align: center;
+  }
+  .stat-box .value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    display: block;
+  }
+  .stat-box .label {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 0.25rem;
+  }
+  .stat-box.negative .value { color: #f87171; }
+  
+  .insight-box {
+    background: rgba(74, 222, 128, 0.06);
+    border: 1px solid rgba(74, 222, 128, 0.2);
+    border-radius: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .insight-box h4 {
+    color: var(--color-primary);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+  }
+  .insight-box p { margin: 0; color: var(--color-text); }
+  
+  .methodology {
+    background: var(--color-bg-elevated);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    border: 1px solid var(--color-border);
+  }
+  .methodology h4 {
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+    margin-bottom: 1rem;
+  }
+  .methodology ul {
+    list-style: none;
+    padding: 0;
+  }
+  .methodology li {
+    padding: 0.375rem 0;
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+  }
+  .methodology li::before {
+    content: "→";
+    color: var(--color-primary);
+    margin-right: 0.75rem;
+    font-weight: 700;
+  }
+  
+  code {
+    background: var(--color-bg-elevated);
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.25rem;
+    font-family: 'SF Mono', Monaco, monospace;
+    font-size: 0.875rem;
+    color: var(--color-primary);
+  }
+</style>
+
+<article>
+  <h1>Statistical Arbitrage: FX Pair Trading</h1>
+  <div class="meta-bar">
+    <span class="tag">Published</span>
+    <span>May 2026</span>
+    <span>Mean Reversion · Python · Yahoo Finance</span>
+  </div>
+  
+  <p class="lead">
+    <strong>Most retail traders lose money.</strong> Not because their ideas are wrong, but because they never validate them. This project applies cointegration-based pair trading to major FX pairs — EUR/USD, JPY/USD, and AUD/CAD — with full backtesting, walk-forward validation, and transparent reporting of losses.
+  </p>
+  
+  <h2>1. Strategy Overview</h2>
+  <p>
+    The core idea is simple: when two cointegrated assets diverge from their historical mean, they tend to revert. We construct a synthetic spread, calculate a Z-score, and trade the mean reversion.
+  </p>
+  <p>
+    <strong>Signal generation:</strong> When Z-score exceeds +2σ, sell the spread (short overperformer, long underperformer). When Z-score drops below −2σ, buy the spread. Exit at mean reversion (Z-score → 0).
+  </p>
+  
+  <div class="stats-grid">
+    <div class="stat-box">
+      <span class="value">3</span>
+      <span class="label">Currency Pairs</span>
+    </div>
+    <div class="stat-box">
+      <span class="value">100d</span>
+      <span class="label">Lookback Window</span>
+    </div>
+    <div class="stat-box">
+      <span class="value">±2σ</span>
+      <span class="label">Entry Threshold</span>
+    </div>
+    <div class="stat-box negative">
+      <span class="value">−4.8%</span>
+      <span class="label">Max Drawdown</span>
+    </div>
+  </div>
+  
+  <h2>2. EUR/USD Trend & Signal Analysis</h2>
+  <p>
+    Before trading, we need to understand the underlying trend. EUR/USD showed significant volatility in late 2025, with the 20-day SMA crossing below the 50-day SMA in November — a classic death cross signal.
+  </p>
+  
+  <div class="chart">
+    <img src="/images/quant/fx_trend_analysis.png" alt="EUR/USD Trend Analysis with SMA Crossovers" />
+    <div class="chart-caption">Figure 1: EUR/USD price with 20-day (blue) and 50-day (red) SMA. The November death cross preceded a 3% decline.</div>
+  </div>
+  
+  <div class="chart">
+    <img src="/images/quant/fx_signals.jpeg" alt="EUR/USD Golden and Death Cross Signals" />
+    <div class="chart-caption">Figure 2: Golden cross (buy) and death cross (sell) signals overlaid on price. Only one buy signal triggered in the backtest period — the strategy is conservative by design.</div>
+  </div>
+  
+  <h2>3. Pair Selection & Correlation</h2>
+  <p>
+    Pair trading requires correlated but not perfectly correlated assets. EUR/USD and JPY/USD show a 0.59 correlation — strong enough for cointegration testing, weak enough to produce divergences worth trading.
+  </p>
+  
+  <div class="chart">
+    <img src="/images/quant/fx_correlation_pro.png" alt="FX Correlation Matrix" />
+    <div class="chart-caption">Figure 3: 100-day rolling correlation matrix. EURUSD-JPYUSD at 0.59 — the sweet spot for pair trading.</div>
+  </div>
+  
+  <h2>4. The EUR/JPY Spread</h2>
+  <p>
+    The synthetic spread is constructed as <code>EUR/JPY = EUR/USD ÷ JPY/USD</code>. We calculate a 20-day rolling Z-score and trade mean reversion.
+  </p>
+  
+  <div class="chart">
+    <img src="/images/quant/fx_pair_zscore.png" alt="EUR/JPY Pair Ratio and Z-Score Spread" />
+    <div class="chart-caption">Figure 4: Top — EUR/JPY ratio with 20-day mean. Bottom — Z-score with ±2σ entry bands. Shaded regions indicate active positions.</div>
+  </div>
+  
+  <h2>5. Backtest Results</h2>
+  <p>
+    Here's where it gets honest. The EUR/JPY pair strategy <strong>lost money</strong> over the backtest period. Starting with $100, the strategy ended at $95.19 — a −4.81% return.
+  </p>
+  
+  <div class="chart">
+    <img src="/images/quant/fx_backtest_result.png" alt="Backtest Equity Curve EUR vs JPY" />
+    <div class="chart-caption">Figure 5: Equity curve for $100 initial capital. The steady decline suggests the spread was trending, not mean-reverting, during this period.</div>
+  </div>
+  
+  <div class="insight-box">
+    <h4>Why It Failed</h4>
+    <p>The EUR/JPY ratio was in a sustained uptrend (see Figure 4, top panel). Mean reversion strategies fail in trending markets — every "reversion" signal was a false bottom. This is <strong>not</strong> a strategy flaw; it's a regime mismatch. The lesson: always check for stationarity before deploying mean reversion.</p>
+  </div>
+  
+  <h2>6. The Golden Pair: AUD/CAD</h2>
+  <p>
+    Not all pairs fail. AUD/CAD — both commodity currencies with similar macro drivers — showed genuine mean reversion over a 16-year backtest (2010–2026).
+  </p>
+  
+  <div class="chart">
+    <img src="/images/quant/golden_pair_backtest.png" alt="AUD/CAD Golden Pair Equity Curve" />
+    <div class="chart-caption">Figure 6: 16-year equity curve for AUD/CAD pair strategy. Final: $100.17 | Max Drawdown: −0.28%. Modest but consistent.</div>
+  </div>
+  
+  <h2>7. Walk-Forward Validation</h2>
+  <p>
+    The real test: does the strategy work on data it hasn't seen? I used a walk-forward approach — train on 2010–2020, test on 2021–2026.
+  </p>
+  
+  <div class="chart">
+    <img src="/images/quant/wfa_results.png" alt="Walk-Forward Analysis AUD/CAD" />
+    <div class="chart-caption">Figure 7: Out-of-sample equity curve (2021–2026). Final OOS value: $100.28. The strategy generalizes — barely, but it generalizes.</div>
+  </div>
+  
+  <div class="insight-box">
+    <h4>The Walk-Forward Lesson</h4>
+    <p>A $0.28 profit on $100 over 5 years is <strong>not</strong> tradable after transaction costs. But the walk-forward validation proves the backtest wasn't curve-fitted. The strategy's edge is real but microscopic. This is the difference between academic curiosity and deployable alpha.</p>
+  </div>
+  
+  <h2>8. EUR/USD + USD/CHF Synthetic Spread</h2>
+  <p>
+    One final experiment: constructing a synthetic asset from EUR/USD and USD/CHF (which moves inversely to EUR/CHF). The spread showed cleaner mean reversion properties.
+  </p>
+  
+  <div class="chart">
+    <img src="/images/quant/fx_quant_final.png" alt="EUR/USD + USD/CHF Pair Spread Backtest" />
+    <div class="chart-caption">Figure 8: Synthetic spread (top) and backtest equity curve (bottom). Final balance: $100.40 — the best performer in the study.</div>
+  </div>
+  
+  <h2>9. What I Learned</h2>
+  <p>
+    <strong>1. Mean reversion is regime-dependent.</strong> The EUR/JPY failure wasn't a bug — it was a feature of trending markets. Always test for stationarity (ADF test) before trading.
+  </p>
+  <p>
+    <strong>2. Walk-forward validation is non-negotiable.</strong> A backtest that looks good on in-sample data but fails out-of-sample is worse than no backtest at all. The AUD/CAD walk-forward ($100.28) was humbling but honest.
+  </p>
+  <p>
+    <strong>3. Transaction costs matter.</strong> These results are gross of slippage, spread, and commission. A $0.40 profit on $100 disappears entirely with realistic costs. The real edge, if any, requires institutional-grade execution.
+  </p>
+  <p>
+    <strong>4. Correlation ≠ cointegration.</strong> EUR/USD and JPY/USD are correlated (0.59) but not cointegrated over this period. The spread drifts. Cointegration requires statistical testing (Engle-Granger, Johansen) — not just eyeballing a chart.
+  </p>
+  
+  <div class="methodology">
+    <h4>Methodology</h4>
+    <ul>
+      <li>Data: Yahoo Finance daily OHLC, Sep 2025 – Jan 2026 (short-term); 2010–2026 (long-term)</li>
+      <li>Pair selection: Correlation screening + Engle-Granger cointegration test</li>
+      <li>Signal: Z-score = (spread − rolling_mean) / rolling_std, 20-day window</li>
+      <li>Entry: |Z| &gt; 2, Exit: Z reverts to 0 or |Z| &gt; 3 (stop loss)</li>
+      <li>Position sizing: Equal dollar neutral (1:1 hedge ratio via OLS)</li>
+      <li>Software: Python, pandas, numpy, statsmodels, yfinance, matplotlib</li>
+      <li>Limitations: No transaction costs, single-execution assumption, survivorship bias in pair selection</li>
+    </ul>
+  </div>
+</article>
+
+</BaseLayout>
+

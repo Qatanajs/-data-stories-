@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout 
+  title="Home" 
+  description="Mathematical rigor applied to Kenya's digital economy and global markets. J.S Katana — Founder & Lead Engineer at Qatana Pulse Systems."
+>
+
+<style>
+  .hero { padding: 4rem 0 3rem; text-align: center; }
+  .profile-pic {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--color-primary);
+    margin-bottom: 1.5rem;
+    background: var(--color-bg-elevated);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 2.5rem;
+    color: var(--color-primary);
+  }
+  .hero .tagline { 
+    font-size: 0.875rem; 
+    color: var(--color-primary); 
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+  }
+  .hero h1 { font-size: 2.75rem; font-weight: 800; margin-bottom: 1.25rem; letter-spacing: -0.02em; }
+  .hero .subtitle { 
+    font-size: 1.125rem; 
+    color: var(--color-text-muted); 
+    max-width: 640px; 
+    margin: 0 auto 2rem; 
+    line-height: 1.7;
+  }
+  .hero .subtitle strong { color: var(--color-text); font-weight: 600; }
+  .cta { 
+    display: inline-block; 
+    margin-top: 1rem; 
+    padding: 0.875rem 2rem; 
+    background: var(--color-primary); 
+    color: #0f172a; 
+    text-decoration: none; 
+    border-radius: 0.5rem;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(74, 222, 128, 0.25); }
+  
+  .sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .card {
+    background: var(--color-bg-elevated);
+    border-radius: 0.75rem;
+    padding: 1.75rem;
+    border: 1px solid var(--color-border);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .card:hover { 
+    border-color: var(--color-primary); 
+    box-shadow: 0 4px 20px rgba(74, 222, 128, 0.1);
+  }
+  .card h2 { font-size: 1.375rem; margin-bottom: 0.75rem; color: var(--color-primary); font-weight: 700; }
+  .card p { color: var(--color-text-muted); font-size: 0.9375rem; line-height: 1.6; }
+  .card .meta { 
+    margin-top: 1.25rem; 
+    font-size: 0.75rem; 
+    color: var(--color-text-muted); 
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+</style>
+
+<div class="hero">
+  <!-- Replace /images/profile.jpg with your actual passport photo -->
+  <img src="/images/profile.png" alt="J.S Katana" class="profile-pic" />
+
+  <div class="tagline">Mathematics × Engineering × Analysis</div>
+  <h1>Data Stories</h1>
+  <p class="subtitle">
+    I hold a <strong>BSc in Mathematics and Computer Science</strong>. By day, I build <strong>QPS Flow</strong> at <strong>Qatana Pulse Systems</strong> — a multi-tenant SaaS commerce engine for local SMEs. By night, I apply statistical rigor to Kenya's digital transformation and global markets.
+  </p>
+  <a href="/stories" class="cta">Read the Stories</a>
+</div>
+
+<div class="sections">
+  <a href="/stories" class="card">
+    <h2>Data Stories</h2>
+    <p>Kenya's digital economy: mobile money, logistics infrastructure, county-level divides, and youth digital adoption.</p>
+    <div class="meta">Development Economics</div>
+  </a>
+  
+  <a href="/quant" class="card">
+    <h2>Quantitative Analysis</h2>
+    <p>FX pair trading, backtesting frameworks, signal analysis, and walk-forward validation.</p>
+    <div class="meta">Quantitative Finance</div>
+  </a>
+  
+  <a href="/about" class="card">
+    <h2>Methodology</h2>
+    <p>The statistical frameworks, tools, and engineering practices behind the analysis.</p>
+    <div class="meta">How I Work</div>
+  </a>
+</div>
+
+</BaseLayout>
+

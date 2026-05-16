@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout 
+  title="Stories" 
+  description="Data-driven narratives on Kenya's digital economy and development economics by J.S Katana."
+>
+
+<style>
+  .stories { max-width: 800px; margin: 0 auto; padding: 2rem 0; }
+  .stories h1 { font-size: 2.5rem; margin-bottom: 0.75rem; font-weight: 800; letter-spacing: -0.02em; }
+  .stories .lead { color: var(--color-text-muted); font-size: 1.125rem; margin-bottom: 2.5rem; line-height: 1.7; }
+  .story-list { display: flex; flex-direction: column; gap: 1.25rem; }
+  .story-item {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    padding: 1.75rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .story-item:hover { 
+    border-color: var(--color-primary); 
+    box-shadow: 0 4px 20px rgba(74, 222, 128, 0.1);
+  }
+  .story-item h2 { font-size: 1.375rem; color: var(--color-primary); margin-bottom: 0.5rem; font-weight: 700; }
+  .story-item p { color: var(--color-text-muted); font-size: 0.9375rem; line-height: 1.6; margin-bottom: 1rem; }
+  .story-item .meta { 
+    display: flex; 
+    gap: 1rem; 
+    font-size: 0.75rem; 
+    color: var(--color-text-muted); 
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+  .status { 
+    display: inline-block; 
+    padding: 0.25rem 0.75rem; 
+    border-radius: 9999px; 
+    font-size: 0.75rem; 
+    font-weight: 600; 
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .status.published { background: rgba(74, 222, 128, 0.15); color: var(--color-primary); }
+  .status.planned { background: var(--color-bg); color: var(--color-text-muted); border: 1px solid var(--color-border); }
+</style>
+
+<div class="stories">
+  <h1>Data Stories</h1>
+  <p class="lead">
+    Mathematical rigor applied to Kenya's digital transformation. OLS regression, panel data, and World Bank indicators — no hype, just numbers.
+  </p>
+  
+  <div class="story-list">
+    <a href="/stories/digital-business-readiness" class="story-item">
+      <h2>Digital Business Readiness</h2>
+      <p>Cross-country OLS regression on financial inclusion across 22 countries (2010–2023). What actually drives digital finance adoption — and why Kenya sits at the intersection of world-class mobile money and stalled internet infrastructure.</p>
+      <div class="meta">
+        <span class="status published">Published</span>
+        <span>OLS Regression</span>
+        <span>World Bank WDI</span>
+      </div>
+    </a>
+    
+    <div class="story-item">
+      <h2>The Mobile Money Leapfrog</h2>
+      <p>Did M-Pesa replace traditional banking in Kenya, or simply add to it? Why financial inclusion has outpaced internet access by 50+ percentage points for over a decade.</p>
+      <div class="meta">
+        <span class="status planned">Planned</span>
+        <span>Time-Series Analysis</span>
+        <span>CBK Data</span>
+      </div>
+    </div>
+    
+    <div class="story-item">
+      <h2>The Logistics Bottleneck</h2>
+      <p>Is Kenya's physical logistics infrastructure holding back digital commerce despite world-class payment systems? A panel data investigation.</p>
+      <div class="meta">
+        <span class="status planned">Planned</span>
+        <span>Panel Data</span>
+        <span>LPI Analysis</span>
+      </div>
+    </div>
+    
+    <div class="story-item">
+      <h2>The County-Level Digital Divide</h2>
+      <p>Where in Kenya is the digital economy actually growing (Nairobi, Mombasa, Kisumu) versus where it's stalled? County-level regression with KNBS data.</p>
+      <div class="meta">
+        <span class="status planned">Planned</span>
+        <span>Spatial Analysis</span>
+        <span>KNBS / FSD Kenya</span>
+      </div>
+    </div>
+    
+    <div class="story-item">
+      <h2>The Youth Digital Advantage</h2>
+      <p>Are Kenyans under 35 abandoning cash faster than older generations? Testing whether the digital economy grows automatically as the population ages.</p>
+      <div class="meta">
+        <span class="status planned">Planned</span>
+        <span>Cohort Analysis</span>
+        <span>Demographic Data</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</BaseLayout>
+
