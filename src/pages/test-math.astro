@@ -8,14 +8,14 @@ import KaTeX from '../components/KaTeX.astro';
   
   <h2>Inline Math</h2>
   <p>The coefficient of determination is <KaTeX math="R^2 = 0.748" />.</p>
-  <p>The logistics index has <KaTeX math="\beta = 20.60,\ p < 0.001" />.</p>
+  <p>The logistics index has <KaTeX math="\\beta = 20.60,\\ p < 0.001" />.</p>
   
   <h2>Display Math</h2>
-  <KaTeX math="\hat{y} = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \epsilon" display />
+  <KaTeX math="\\hat{y} = \\beta_0 + \\beta_1 x_1 + \\beta_2 x_2 + \\epsilon" display />
   
   <h2>Z-Score Formula</h2>
-  <KaTeX math="Z_t = \frac{\text{Spread}_t - \mu_{\text{Spread}}}{\sigma_{\text{Spread}}}" display />
+  <KaTeX math="Z_t = \\frac{\\text{Spread}_t - \\mu_{\\text{Spread}}}{\\sigma_{\\text{Spread}}}" display />
   
   <h2>Standard Error</h2>
-  <KaTeX math="SE(\hat{\beta}) = \frac{\sigma}{\sqrt{\sum(x_i - \bar{x})^2}}" display />
+  <KaTeX math="SE(\\hat{\\beta}) = \\frac{\\sigma}{\\sqrt{\\sum(x_i - \\bar{x})^2}}" display />
 </BaseLayout>
