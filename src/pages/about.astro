@@ -1,97 +1,106 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import KaTeX from '../components/KaTeX.astro';
 ---
 
-<BaseLayout 
-  title="About" 
+<BaseLayout
+  title="About"
   description="J.S Katana — BSc Mathematics and Computer Science. Founder & Lead Engineer at Qatana Pulse Systems, building QPS Flow."
 >
 
 <style>
   .about { max-width: 720px; margin: 0 auto; padding: 2rem 0; }
   .about h1 { font-size: 2.5rem; margin-bottom: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+  .about h2 { font-size: 1.5rem; margin: 2rem 0 1rem; color: var(--color-primary); font-weight: 700; }
   .about p { margin-bottom: 1.25rem; font-size: 1.0625rem; color: var(--color-text-muted); line-height: 1.7; }
   .about p strong { color: var(--color-text); font-weight: 600; }
-  .about .highlight { 
-    background: rgba(74, 222, 128, 0.08); 
-    border-left: 4px solid var(--color-primary); 
-    padding: 1.25rem 1.5rem; 
+  .about .highlight {
+    background: rgba(74, 222, 128, 0.08);
+    border-left: 4px solid var(--color-primary);
+    padding: 1.25rem 1.5rem;
     margin: 2rem 0;
     border-radius: 0 0.5rem 0.5rem 0;
     font-size: 1rem;
     color: var(--color-text);
   }
   .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin: 2.5rem 0; }
-  .pillar { 
-    padding: 1.25rem; 
+  .pillar {
+    padding: 1.25rem;
     background: var(--color-bg-elevated);
     border-radius: 0.75rem;
     border: 1px solid var(--color-border);
   }
-  .pillar h3 { color: var(--color-primary); margin-bottom: 0.75rem; font-weight: 700; font-size: 1.125rem; }
-  .pillar p { font-size: 0.9375rem; color: var(--color-text-muted); margin: 0; line-height: 1.6; }
-  .tools { margin-top: 2.5rem; }
-  .tools h2 { font-size: 1.5rem; margin-bottom: 1.25rem; font-weight: 700; }
-  .tool-list { display: flex; flex-wrap: wrap; gap: 0.625rem; }
-  .tool-tag {
-    background: var(--color-bg-elevated);
-    padding: 0.5rem 1rem;
-    border-radius: 9999px;
-    font-size: 0.875rem;
-    color: var(--color-text-muted);
-    border: 1px solid var(--color-border);
-    font-weight: 500;
-  }
+  .pillar h3 { font-size: 1.125rem; margin-bottom: 0.75rem; color: var(--color-primary); font-weight: 700; }
+  .pillar p { font-size: 0.9375rem; color: var(--color-text-muted); margin: 0; }
+  .equation { margin: 1.5rem 0; overflow-x: auto; }
+  .equation-inline { display: inline; }
 </style>
 
 <div class="about">
   <h1>About</h1>
-  
+
   <p>
-    I am <strong>J.S Katana</strong>. I hold a <strong>BSc in Mathematics and Computer Science</strong>. By day, I build <strong>QPS Flow</strong> at <strong>Qatana Pulse Systems</strong> — a multi-tenant SaaS commerce engine designed to streamline digital storefronts, prevent cash leakages, and automate workflows for local SMEs.
+    I am <strong>J.S Katana</strong>, a mathematician and software engineer based in Kenya.
+    I hold a <strong>BSc in Mathematics and Computer Science</strong> and serve as
+    <strong>Founder & Lead Engineer at Qatana Pulse Systems</strong>, where I build
+    <strong>QPS Flow</strong> — a multi-tenant SaaS commerce engine for local SMEs.
   </p>
-  
-  <p>
-    By night, I apply statistical rigor to Kenya's digital transformation and global markets. Engineering software shouldn't mean letting mathematical discipline go off the rails.
-  </p>
-  
+
   <div class="highlight">
-    <strong>Why this site exists:</strong> To showcase the intersection of mathematical thinking, software engineering, and real-world data analysis — without the gatekeeping of academic journals or the hype of tech blogs.
+    My work sits at the intersection of <strong>mathematical rigor</strong>,
+    <strong>software engineering</strong>, and <strong>real-world data analysis</strong>.
+    I publish statistical analyses on Kenya's digital economy and quantitative finance research.
   </div>
+
+  <h2>Methodology</h2>
+
+  <p>
+    My analyses rely on classical statistical frameworks. For regression work, I use
+    Ordinary Least Squares (OLS):
+  </p>
+
+  <div class="equation">
+    <KaTeX math="\\hat{y} = \\beta_0 + \\beta_1 x_1 + \\beta_2 x_2 + \\epsilon" display />
+  </div>
+
+  <p>
+    Key diagnostics include the coefficient of determination <KaTeX math="R^2" /> and
+    standard errors:
+  </p>
+
+  <div class="equation">
+    <KaTeX math="SE(\\hat{\\beta}) = \\frac{\\sigma}{\\sqrt{\\sum(x_i - \\bar{x})^2}}" display />
+  </div>
+
+  <p>
+    For quantitative finance, I use cointegration-based pair trading with Z-score signals:
+  </p>
+
+  <div class="equation">
+    <KaTeX math="Z_t = \\frac{\\text{Spread}_t - \\mu_{\\text{Spread}}}{\\sigma_{\\text{Spread}}}" display />
+  </div>
+
+  <h2>Core Pillars</h2>
 
   <div class="pillars">
     <div class="pillar">
-      <h3>Mathematician</h3>
-      <p>OLS regression, time-series analysis, hypothesis testing, correlation matrices, panel data methods.</p>
+      <h3>Mathematics</h3>
+      <p>OLS regression, time-series analysis, spatial econometrics, and statistical inference.</p>
     </div>
     <div class="pillar">
-      <h3>Engineer</h3>
-      <p>Laravel 12, PHP, Astro, Termux/Android development, multi-tenant SaaS architecture.</p>
+      <h3>Engineering</h3>
+      <p>Astro, TypeScript, Python data pipelines, and mobile-first development on Termux.</p>
     </div>
     <div class="pillar">
-      <h3>Analyst</h3>
-      <p>World Bank WDI, Central Bank of Kenya, FSD Kenya, Yahoo Finance, backtesting frameworks.</p>
+      <h3>Analysis</h3>
+      <p>World Bank WDI, Yahoo Finance, and Kenya-specific datasets (KNBS, CAK, CBK).</p>
     </div>
   </div>
 
-  <div class="tools">
-    <h2>Tools & Stack</h2>
-    <div class="tool-list">
-      <span class="tool-tag">Python</span>
-      <span class="tool-tag">pandas</span>
-      <span class="tool-tag">numpy</span>
-      <span class="tool-tag">scipy</span>
-      <span class="tool-tag">matplotlib</span>
-      <span class="tool-tag">seaborn</span>
-      <span class="tool-tag">Astro</span>
-      <span class="tool-tag">D3.js</span>
-      <span class="tool-tag">Laravel</span>
-      <span class="tool-tag">PHP</span>
-      <span class="tool-tag">Termux</span>
-      <span class="tool-tag">Vercel</span>
-    </div>
-  </div>
+  <p>
+    All analyses are version-controlled, reproducible, and honestly reported —
+    including negative backtest results. No hype, no gatekeeping, just mathematical discipline.
+  </p>
 </div>
 
 </BaseLayout>
-
