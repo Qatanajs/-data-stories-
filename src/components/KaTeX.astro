@@ -1,0 +1,21 @@
+---
+import katex from 'katex';
+
+interface Props {
+  math: string;
+  display?: boolean;
+}
+
+const { math, display = false } = Astro.props;
+
+let html = '';
+try {
+  html = katex.renderToString(math, {
+    throwOnError: false,
+    displayMode: display
+  });
+} catch (e) {
+  html = '<span style="color:var(--color-accent)">' + math + '</span>';
+}
+---
+<span set:html={html} />
