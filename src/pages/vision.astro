@@ -1,0 +1,197 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Vision"
+  description="Building connectivity-resilient systems for the world as it is — not as Silicon Valley assumes it to be."
+>
+
+<style>
+  .vision { max-width: 720px; margin: 0 auto; padding: 2rem 0; }
+  .vision h1 { font-size: 2.5rem; margin-bottom: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+  .vision h2 { font-size: 1.5rem; margin: 2.5rem 0 1rem; color: var(--color-primary); font-weight: 700; }
+  .vision h3 { font-size: 1.125rem; margin: 1.5rem 0 0.75rem; color: var(--color-text); font-weight: 600; }
+  .vision p { margin-bottom: 1.25rem; font-size: 1.0625rem; color: var(--color-text-muted); line-height: 1.7; }
+  .vision p strong { color: var(--color-text); font-weight: 600; }
+  .vision .lead {
+    font-size: 1.25rem;
+    color: var(--color-text);
+    font-weight: 500;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .vision .quote {
+    background: rgba(74, 222, 128, 0.08);
+    border-left: 4px solid var(--color-primary);
+    padding: 1.25rem 1.5rem;
+    margin: 2rem 0;
+    border-radius: 0 0.5rem 0.5rem 0;
+    font-size: 1.0625rem;
+    color: var(--color-text);
+    font-style: italic;
+  }
+  .vision .phase {
+    background: var(--color-bg-elevated);
+    border-radius: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    margin: 1rem 0;
+    border: 1px solid var(--color-border);
+  }
+  .vision .phase h3 { margin: 0 0 0.5rem; color: var(--color-primary); }
+  .vision .phase p { margin: 0; font-size: 0.9375rem; }
+  .vision .cta {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.875rem 2rem;
+    background: var(--color-primary);
+    color: #0f172a;
+    text-decoration: none;
+    border-radius: 0.5rem;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(74, 222, 128, 0.25); }
+</style>
+
+<div class="vision">
+  <h1>The Vision</h1>
+
+  <p class="lead">
+    The internet was built for abundance. We're building for reality.
+  </p>
+
+  <p>
+    Most digital systems assume constant connectivity, cheap bandwidth, and powerful devices.
+    That assumption fails for billions of people — especially across Africa.
+  </p>
+
+  <p>
+    I grew up where data was expensive, connectivity unstable, and the internet was something
+    you entered temporarily. I dreamed of systems where the internet already felt connected.
+    Where the line between <strong>local</strong> and <strong>online</strong> disappeared.
+  </p>
+
+  <div class="quote">
+    "That dream is now an infrastructure problem. And infrastructure problems can be solved —
+    with enough discipline, enough time, and systems designed for the world as it is."
+  </div>
+
+  <h2>The Core Idea</h2>
+
+  <p>
+    Not "download the entire internet." But make the internet <strong>feel native</strong> —
+    even offline.
+  </p>
+
+  <p>
+    A connectivity-resilient operating environment where:
+  </p>
+
+  <ul style="margin: 1rem 0 1.5rem 1.5rem; color: var(--color-text-muted); line-height: 1.7;">
+    <li>Content syncs intelligently in the background</li>
+    <li>Applications work offline-first</li>
+    <li>Connectivity becomes an enhancement, not a dependency</li>
+    <li>Commerce, communication, and knowledge continue functioning under weak or no signal</li>
+  </ul>
+
+  <p>
+    Users should eventually feel like <strong>the internet already exists on their device</strong>.
+  </p>
+
+  <h2>Why Africa First</h2>
+
+  <p>
+    Africa isn't behind the future. <strong>Africa is stress-testing the future.</strong>
+  </p>
+
+  <p>
+    Constraints here force better engineering: offline-first design, low-bandwidth optimization,
+    asynchronous sync, lightweight protocols. M-Pesa proved world-changing infrastructure can
+    emerge from scarcity. The next generation will too.
+  </p>
+
+  <h2>The Layered Roadmap</h2>
+
+  <div class="phase">
+    <h3>Phase 1 — Real Infrastructure (0–3 Years)</h3>
+    <p>
+      Reliable, offline-capable systems for African commerce and operations.
+      <strong>QPS Flow</strong> is the foundation — real users, real data, real revenue.
+    </p>
+  </div>
+
+  <div class="phase">
+    <h3>Phase 2 — Offline-First Intelligence (3–5 Years)</h3>
+    <p>
+      Local-first databases, opportunistic sync, predictive preloading.
+      Connectivity interruptions fade from user consciousness.
+    </p>
+  </div>
+
+  <div class="phase">
+    <h3>Phase 3 — Distributed Edge Network (5–8 Years)</h3>
+    <p>
+      Regional caching, local mirrors, partnerships with ISPs and mobile operators.
+      Faster, cheaper, persistent.
+    </p>
+  </div>
+
+  <div class="phase">
+    <h3>Phase 4 — Intelligent Sync OS Layer (8–12 Years)</h3>
+    <p>
+      AI-driven prediction, compression, and sync autonomy.
+      The user experiences continuity, not disruption.
+    </p>
+  </div>
+
+  <div class="phase">
+    <h3>Phase 5 — Connectivity-Abstracted Computing (10–20 Years)</h3>
+    <p>
+      The internet becomes ambient — like electricity or local storage.
+      No more "am I online?"
+    </p>
+  </div>
+
+  <h2>Why This Is Hard (And Why That's Good)</h2>
+
+  <p>
+    This touches operating systems, networking, distributed systems, AI, edge infrastructure,
+    and economics. It requires years of disciplined research — <strong>not hype</strong>.
+  </p>
+
+  <p>
+    That also means it's not easily copied. The moat is depth.
+  </p>
+
+  <h2>What We're Looking For</h2>
+
+  <p>
+    Investors and partners who understand that:
+  </p>
+
+  <ul style="margin: 1rem 0 1.5rem 1.5rem; color: var(--color-text-muted); line-height: 1.7;">
+    <li>The next billion users won't experience the internet the way Silicon Valley does</li>
+    <li>Resilience is a feature, not a fallback</li>
+    <li>Solving extreme constraints creates globally superior systems</li>
+  </ul>
+
+  <p>
+    We are not building for Africa only. We are building for a future where everyone benefits
+    from systems that <strong>adapt to reality instead of assuming abundance</strong>.
+  </p>
+
+  <div class="quote">
+    "When I was a child, I dreamed of an operating system where the internet already felt connected.
+    Today, I see that dream as an infrastructure problem. And infrastructure problems can be solved."
+  </div>
+
+  <p style="text-align: center; margin-top: 2rem;">
+    <a href="/data-stories/about" class="cta">Back to About</a>
+  </p>
+</div>
+
+</BaseLayout>
